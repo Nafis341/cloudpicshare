@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>CloudPicShare — Where moments live forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+/* ═══════════════════════════════════════════════════════════════
+   CLOUDPICSHARE — PREMIUM DESIGN SYSTEM
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --black:   #050507;
+  --dark:    #0c0c10;
+  --card:    #111117;
+  --surface: #17171e;
+  --lift:    #1e1e27;
+  --line:    rgba(255,255,255,0.07);
+  --line2:   rgba(255,255,255,0.12);
+  --white:   #f7f6f4;
+  --off:     rgba(247,246,244,0.55);
+  --dim:     rgba(247,246,244,0.3);
+  --amber:   #e8a94a;
+  --amber2:  #f5c878;
+  --amber3:  rgba(232,169,74,0.12);
+  --red:     #e05555;
+  --green:   #4ecb8d;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 2px; }
+
+/* ══════════════════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem;
+  background: rgba(5,5,7,0.6);
+  backdrop-filter: blur(28px) saturate(1.5);
+  border-bottom: 1px solid var(--line);
+  transition: all .3s;
+}
+
+.nav-brand {
+  display: flex; align-items: center; gap: 11px;
+  text-decoration: none;
+}
+.nav-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--amber), #b8832e);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900; font-size: 1.1rem; color: var(--black);
+  box-shadow: 0 4px 20px rgba(232,169,74,0.35);
+  flex-shrink: 0;
+}
+.nav-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--white); letter-spacing: -.01em;
+}
+.nav-name span { color: var(--amber); font-style: italic; }
+
+.nav-right { display: flex; align-items: center; gap: .6rem; }
+
+.btn {
+  font-family: 'Jost', sans-serif;
+  font-weight: 500; font-size: .8rem;
+  letter-spacing: .09em; text-transform: uppercase;
+  padding: .6rem 1.3rem; border-radius: 8px;
+  cursor: pointer; transition: all .22s; border: 1px solid transparent;
+}
+.btn-ghost { background: none; color: var(--off); }
+.btn-ghost:hover { color: var(--white); }
+.btn-outline { background: none; color: var(--white); border-color: var(--line2); }
+.btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+.btn-amber {
+  background: linear-gradient(135deg, var(--amber), #c8892a);
+  color: var(--black); font-weight: 600;
+  box-shadow: 0 4px 20px rgba(232,169,74,0.2);
+}
+.btn-amber:hover {
+  background: linear-gradient(135deg, var(--amber2), var(--amber));
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(232,169,74,0.35);
+}
+.btn-amber:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* User pill */
+.u-pill {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .3rem 1rem .3rem .35rem;
+  background: var(--surface); border: 1px solid var(--line2);
+  border-radius: 40px; cursor: default;
+}
+.u-av {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), #8a5c1e);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .82rem; color: var(--black);
+  flex-shrink: 0;
+}
+.u-name { font-size: .82rem; font-weight: 500; color: var(--white); }
+
+/* ══════════════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 9rem 2rem 6rem;
+  position: relative; overflow: hidden;
+}
+
+/* Big background circle glow */
+.hero-glow {
+  position: absolute;
+  width: 900px; height: 900px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center,
+    rgba(232,169,74,.06) 0%,
+    rgba(232,169,74,.02) 35%,
+    transparent 70%);
+  pointer-events: none;
+}
+
+/* Decorative horizontal rules */
+.hero-rule {
+  position: absolute; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(232,169,74,.15) 20%,
+    rgba(232,169,74,.4) 50%,
+    rgba(232,169,74,.15) 80%,
+    transparent 100%);
+}
+.hero-rule.top    { top: 38%; }
+.hero-rule.bottom { bottom: 38%; }
+
+/* Corner decorations */
+.hero-corner {
+  position: absolute; width: 80px; height: 80px;
+  opacity: .25;
+}
+.hero-corner.tl { top: 12%; left: 8%; border-top: 1px solid var(--amber); border-left: 1px solid var(--amber); }
+.hero-corner.tr { top: 12%; right: 8%; border-top: 1px solid var(--amber); border-right: 1px solid var(--amber); }
+.hero-corner.bl { bottom: 12%; left: 8%; border-bottom: 1px solid var(--amber); border-left: 1px solid var(--amber); }
+.hero-corner.br { bottom: 12%; right: 8%; border-bottom: 1px solid var(--amber); border-right: 1px solid var(--amber); }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .68rem; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--amber); font-weight: 500;
+  margin-bottom: 2rem;
+  animation: riseIn 1s ease both;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; width: 30px; height: 1px; background: var(--amber); opacity: .5;
+}
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.8rem, 9vw, 7.5rem);
+  font-weight: 900; line-height: .95;
+  letter-spacing: -.03em;
+  margin-bottom: 1.5rem;
+  animation: riseIn 1s .1s ease both;
+}
+.hero-h1 em {
+  font-style: italic; font-weight: 400;
+  background: linear-gradient(135deg, var(--amber2), var(--amber));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.05rem; font-weight: 300;
+  color: var(--off); max-width: 500px;
+  line-height: 1.8; margin: 0 auto 3rem;
+  animation: riseIn 1s .2s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  animation: riseIn 1s .3s ease both;
+}
+.hero-btn {
+  font-family: 'Jost', sans-serif;
+  font-size: .82rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 1rem 2.5rem; border-radius: 8px;
+  cursor: pointer; transition: all .25s; border: 1px solid transparent;
+  display: inline-flex; align-items: center; gap: .5rem;
+}
+.hero-btn.fill {
+  background: linear-gradient(135deg, var(--amber), #c8892a);
+  color: var(--black);
+  box-shadow: 0 8px 32px rgba(232,169,74,.25);
+}
+.hero-btn.fill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(232,169,74,.4);
+}
+.hero-btn.line {
+  background: none; color: var(--white); border-color: var(--line2);
+}
+.hero-btn.line:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-2px); }
+
+/* Stats row */
+.hero-stats {
+  position: absolute; bottom: 4rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 3.5rem; align-items: center;
+  animation: riseIn 1s .5s ease both;
+}
+.stat { text-align: center; }
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 700;
+  color: var(--amber); display: block;
+}
+.stat-l { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+.stat-sep { width: 1px; height: 32px; background: var(--line2); }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE WRAPPER
+══════════════════════════════════════════════════════════════ */
+.page { max-width: 1300px; margin: 0 auto; padding: 0 4rem 8rem; position: relative; z-index: 1; }
+
+/* Section headings */
+.sec-label {
+  font-size: .65rem; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--amber); font-weight: 500; margin-bottom: .6rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.sec-h {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; font-weight: 700; letter-spacing: -.02em;
+  line-height: 1.0; margin-bottom: 2.5rem;
+}
+.sec-h em { font-style: italic; color: var(--amber); }
+
+/* ══════════════════════════════════════════════════════════════
+   UPLOAD SECTION
+══════════════════════════════════════════════════════════════ */
+.upload-section { margin-bottom: 7rem; padding-top: 5rem; }
+
+.upload-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.upload-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+}
+
+/* Guest lock */
+.g-lock {
+  padding: 5rem 2rem; text-align: center;
+}
+.g-lock-ring {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 80px; height: 80px; border-radius: 50%;
+  border: 1px solid rgba(232,169,74,.25);
+  background: rgba(232,169,74,.05);
+  font-size: 2rem; margin-bottom: 1.75rem;
+}
+.g-lock h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700; margin-bottom: .75rem;
+}
+.g-lock h3 em { font-style: italic; color: var(--amber); }
+.g-lock p {
+  font-size: .95rem; font-weight: 300; color: var(--off);
+  max-width: 400px; margin: 0 auto 2.25rem; line-height: 1.8;
+}
+.g-lock-btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.g-lock-btn {
+  font-family: 'Jost', sans-serif;
+  font-size: .8rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: .9rem 2rem; border-radius: 8px;
+  cursor: pointer; transition: all .22s; border: 1px solid transparent;
+}
+.g-lock-btn.fill { background: linear-gradient(135deg, var(--amber), #c8892a); color: var(--black); }
+.g-lock-btn.fill:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,169,74,.35); }
+.g-lock-btn.out { background: none; color: var(--white); border-color: var(--line2); }
+.g-lock-btn.out:hover { border-color: var(--amber); color: var(--amber); }
+
+/* Upload form inner */
+.upload-inner { padding: 2.5rem; }
+
+/* Drop zone */
+.dz {
+  border: 1px dashed rgba(232,169,74,.2);
+  border-radius: 14px; padding: 4rem 2rem;
+  text-align: center; cursor: pointer;
+  transition: all .25s;
+  background: rgba(232,169,74,.01);
+  margin-bottom: 2rem;
+  position: relative;
+}
+.dz:hover, .dz.over {
+  border-color: rgba(232,169,74,.6);
+  background: rgba(232,169,74,.04);
+  transform: scale(1.005);
+}
+.dz-circle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 1px solid rgba(232,169,74,.25);
+  background: rgba(232,169,74,.07);
+  margin-bottom: 1.25rem;
+  font-size: 1.8rem;
+  transition: all .25s;
+}
+.dz:hover .dz-circle {
+  border-color: var(--amber);
+  background: rgba(232,169,74,.12);
+  transform: scale(1.08);
+}
+.dz-h {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 400; margin-bottom: .4rem;
+}
+.dz-h em { font-style: italic; color: var(--amber); }
+.dz-sub { font-size: .8rem; color: var(--dim); letter-spacing: .05em; }
+#fileInput { display: none; }
+
+/* Preview */
+.prev {
+  display: none; align-items: center; gap: 1.25rem;
+  background: var(--surface); border: 1px solid var(--line2);
+  border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 2rem;
+}
+.prev.show { display: flex; }
+.prev img { width: 74px; height: 74px; object-fit: cover; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--line2); }
+.prev-info { flex: 1; min-width: 0; }
+.prev-fn { font-size: .9rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prev-fm { font-size: .75rem; color: var(--off); margin-top: .2rem; }
+.btn-chg {
+  background: none; border: 1px solid var(--line2); color: var(--off);
+  padding: .45rem .9rem; border-radius: 8px;
+  font-family: inherit; font-size: .75rem; cursor: pointer; transition: .15s;
+}
+.btn-chg:hover { border-color: var(--amber); color: var(--amber); }
+
+/* Form fields */
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media(max-width:640px){ .fields { grid-template-columns: 1fr; } }
+.f { display: flex; flex-direction: column; gap: .45rem; }
+.f.w { grid-column: 1/-1; }
+.f label {
+  font-size: .67rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--dim); font-weight: 500;
+}
+.f input, .f textarea {
+  background: var(--surface); border: 1px solid var(--line2);
+  border-radius: 10px; color: var(--white);
+  font-family: 'Jost', sans-serif; font-size: .92rem; font-weight: 300;
+  padding: .85rem 1rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.f input:focus, .f textarea:focus {
+  outline: none;
+  border-color: rgba(232,169,74,.5);
+  box-shadow: 0 0 0 3px rgba(232,169,74,.07);
+}
+.f textarea { resize: vertical; min-height: 88px; }
+::placeholder { color: rgba(247,246,244,.14); }
+
+/* Progress */
+.prog { display: none; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 1.5rem; }
+.prog-f { height: 100%; width: 0; background: linear-gradient(90deg, var(--amber), var(--amber2)); transition: width .3s; }
+
+/* Submit */
+.btn-pub {
+  margin-top: 2rem;
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: linear-gradient(135deg, var(--amber), #c8892a);
+  color: var(--black); font-family: 'Jost', sans-serif;
+  font-size: .82rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  border: none; border-radius: 10px;
+  padding: 1rem 2.5rem; cursor: pointer; transition: all .25s;
+  box-shadow: 0 4px 20px rgba(232,169,74,.2);
+}
+.btn-pub:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(232,169,74,.4);
+}
+.btn-pub:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ══════════════════════════════════════════════════════════════
+   GALLERY
+══════════════════════════════════════════════════════════════ */
+.gal-section { padding-top: 2rem; }
+
+.gal-top {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
+}
+.gal-count { font-size: .8rem; color: var(--dim); font-weight: 300; margin-top: .3rem; letter-spacing: .08em; }
+.btn-ref {
+  font-family: 'Jost', sans-serif;
+  font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--off); background: var(--surface);
+  border: 1px solid var(--line2); padding: .55rem 1.15rem; border-radius: 8px;
+  cursor: pointer; transition: .2s; display: flex; align-items: center; gap: .4rem;
+}
+.btn-ref:hover { border-color: var(--amber); color: var(--amber); }
+
+/* Masonry-style grid */
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Photo card */
+.photo-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px; overflow: hidden;
+  transition: transform .4s cubic-bezier(.25,.8,.25,1),
+              border-color .4s, box-shadow .4s;
+  animation: cardUp .55s ease both;
+}
+@keyframes cardUp {
+  from { opacity: 0; transform: translateY(32px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.photo-card:hover {
+  transform: translateY(-8px) scale(1.005);
+  border-color: rgba(232,169,74,.3);
+  box-shadow: 0 32px 64px rgba(0,0,0,.7), 0 0 0 1px rgba(232,169,74,.1);
+}
+
+.card-img {
+  position: relative; height: 240px; overflow: hidden;
+  background: var(--surface);
+}
+.card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block; transition: transform .6s cubic-bezier(.25,.8,.25,1);
+}
+.photo-card:hover .card-img img { transform: scale(1.08); }
+
+/* Image overlay */
+.card-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5,5,7,.95) 0%,
+    rgba(5,5,7,.4) 40%,
+    transparent 70%
+  );
+  opacity: 0; transition: opacity .35s;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 1.1rem;
+}
+.photo-card:hover .card-img-overlay { opacity: 1; }
+.view-btn {
+  font-family: 'Jost', sans-serif;
+  font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--amber); text-decoration: none; font-weight: 600;
+  padding: .5rem 1rem; border-radius: 7px;
+  background: rgba(232,169,74,.12); border: 1px solid rgba(232,169,74,.3);
+  transition: .2s;
+}
+.view-btn:hover { background: rgba(232,169,74,.22); }
+.card-img-sz {
+  font-size: .68rem; color: var(--dim); font-weight: 400;
+  background: rgba(5,5,7,.6); padding: .35rem .65rem; border-radius: 6px;
+}
+
+/* Card body */
+.card-body { padding: 1.25rem 1.35rem 1.4rem; }
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-bottom: .35rem; color: var(--white);
+  transition: color .2s;
+}
+.photo-card:hover .card-title { color: var(--amber2); }
+.card-desc {
+  font-size: .84rem; font-weight: 300; color: var(--off);
+  line-height: 1.65;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+  min-height: 2.8em; margin-bottom: .85rem;
+}
+.card-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .9rem; }
+.tag {
+  font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: .22rem .7rem; border-radius: 20px;
+  border: 1px solid rgba(232,169,74,.22);
+  color: var(--amber); background: rgba(232,169,74,.05);
+  font-weight: 500;
+}
+
+.card-by {
+  display: flex; align-items: center; gap: .5rem;
+  margin-bottom: .85rem;
+}
+.by-av {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), #8a5c1e);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .65rem; font-weight: 700; color: var(--black); flex-shrink: 0;
+}
+.by-name { font-size: .75rem; color: var(--off); font-weight: 400; }
+.by-dot { font-size: .5rem; color: var(--dim); }
+.by-date { font-size: .73rem; color: var(--dim); }
+
+.card-acts { display: flex; gap: .5rem; }
+.card-act {
+  flex: 1; padding: .58rem 0; font-family: 'Jost', sans-serif;
+  font-size: .75rem; font-weight: 500; letter-spacing: .05em;
+  border: 1px solid var(--line2); border-radius: 8px;
+  background: none; cursor: pointer; transition: all .2s;
+}
+.card-act.edit { color: var(--amber); border-color: rgba(232,169,74,.2); }
+.card-act.edit:hover { background: rgba(232,169,74,.08); border-color: var(--amber); }
+.card-act.del  { color: var(--red); border-color: rgba(224,85,85,.2); }
+.card-act.del:hover  { background: rgba(224,85,85,.07); border-color: var(--red); }
+
+/* States */
+.state {
+  grid-column: 1/-1; text-align: center; padding: 7rem 1rem;
+  color: var(--off);
+}
+.state-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 90px; height: 90px; border-radius: 50%;
+  border: 1px solid rgba(232,169,74,.15);
+  background: rgba(232,169,74,.04);
+  font-size: 2.5rem; margin-bottom: 1.5rem;
+}
+.state h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 700; color: var(--white); margin-bottom: .6rem;
+}
+.state p { font-size: .9rem; font-weight: 300; line-height: 1.7; }
+
+/* ══════════════════════════════════════════════════════════════
+   MODALS
+══════════════════════════════════════════════════════════════ */
+.modal-bg {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(2,2,4,.88);
+  backdrop-filter: blur(14px);
+  align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-bg.on { display: flex; animation: bgFade .2s; }
+@keyframes bgFade { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-box {
+  background: var(--dark);
+  border: 1px solid var(--line2);
+  border-radius: 22px; padding: 0;
+  width: 100%; max-width: 460px;
+  overflow: hidden;
+  animation: boxPop .3s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+}
+@keyframes boxPop {
+  from { opacity: 0; transform: scale(.93) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-top-bar {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+}
+.modal-inner { padding: 2.5rem 2.25rem 2.25rem; }
+
+.close-x {
+  position: absolute; top: .9rem; right: .9rem;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--off); font-size: .9rem;
+  cursor: pointer; transition: .15s;
+}
+.close-x:hover { color: var(--white); border-color: var(--line2); }
+
+/* Auth tabs */
+.a-tabs {
+  display: flex; gap: .35rem;
+  background: var(--surface); border: 1px solid var(--line2);
+  border-radius: 11px; padding: .3rem; margin-bottom: 2rem;
+}
+.a-tab {
+  flex: 1; padding: .58rem; border: none; border-radius: 8px;
+  font-family: 'Jost', sans-serif;
+  font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; transition: all .22s; background: none; color: var(--off);
+}
+.a-tab.on { background: linear-gradient(135deg, var(--amber), #c8892a); color: var(--black); font-weight: 600; }
+
+.a-hed {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700; margin-bottom: .4rem;
+}
+.a-hed em { font-style: italic; color: var(--amber); }
+.a-sub { font-size: .87rem; font-weight: 300; color: var(--off); margin-bottom: 1.75rem; line-height: 1.6; }
+.modal-box .f { margin-bottom: 1rem; }
+.modal-box .btn-pub { width: 100%; justify-content: center; margin-top: .25rem; border-radius: 10px; }
+
+/* Edit modal */
+.edit-hed {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem; font-weight: 700; margin-bottom: 1.5rem;
+}
+.edit-hed em { font-style: italic; color: var(--amber); }
+.edit-btns { display: flex; gap: .75rem; justify-content: flex-end; margin-top: 1.5rem; }
+.btn-cancel-m {
+  background: var(--surface); border: 1px solid var(--line2); color: var(--off);
+  border-radius: 9px; padding: .7rem 1.5rem;
+  font-family: 'Jost', sans-serif; font-size: .85rem; cursor: pointer; transition: .15s;
+}
+.btn-cancel-m:hover { color: var(--white); }
+.btn-save-m {
+  background: linear-gradient(135deg, var(--amber), #c8892a);
+  color: var(--black); border: none; border-radius: 9px;
+  padding: .7rem 1.75rem; font-family: 'Jost', sans-serif;
+  font-size: .85rem; font-weight: 600; cursor: pointer; transition: .15s;
+}
+.btn-save-m:hover { box-shadow: 0 6px 20px rgba(232,169,74,.35); }
+
+/* ══════════════════════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════════════════════ */
+#toast {
+  position: fixed; bottom: 2rem; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 9000; padding: .85rem 1.75rem; border-radius: 40px;
+  font-size: .84rem; font-weight: 500; letter-spacing: .04em;
+  border: 1px solid transparent; backdrop-filter: blur(20px);
+  opacity: 0; transition: all .3s; pointer-events: none;
+  white-space: nowrap; display: flex; align-items: center; gap: .5rem;
+}
+#toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.ok  { background: rgba(78,203,141,.1); border-color: rgba(78,203,141,.3); color: #7ae8b0; }
+#toast.err { background: rgba(224,85,85,.1);  border-color: rgba(224,85,85,.3);  color: #f0a0a0; }
+
+/* Spinner */
+.spin {
+  display: inline-block; width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid rgba(5,5,7,.3); border-top-color: var(--black);
+  animation: sp .6s linear infinite;
+}
+@keyframes sp { to { transform: rotate(360deg); } }
+
+/* ══════════════════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 3rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.foot-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--white);
+}
+.foot-brand span { color: var(--amber); font-style: italic; }
+.foot-copy { font-size: .78rem; font-weight: 300; color: var(--dim); }
+.foot-tag {
+  font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--amber); border: 1px solid rgba(232,169,74,.2);
+  padding: .3rem .75rem; border-radius: 20px;
+}
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════════ -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">C</div>
+    <div class="nav-name">Cloud<span>Pic</span>Share</div>
+  </a>
+  <div class="nav-right" id="nav-right">
+    <button class="btn btn-ghost" onclick="openAuth('login')">Sign in</button>
+    <button class="btn btn-amber" onclick="openAuth('signup')">Get started</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-rule top"></div>
+  <div class="hero-rule bottom"></div>
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+
+  <div class="hero-eyebrow">Cloud Native · Azure Powered · Serverless</div>
+
+  <h1 class="hero-h1">
+    Where moments<br/>
+    live <em>forever.</em>
+  </h1>
+<br><br>
+  <p class="hero-sub">
+    A premium image sharing platform built on Microsoft Azure.
+    Browse the public gallery freely — create an account to upload your world.
+  </p>
+
+  <div class="hero-actions" id="hero-actions">
+    <button class="hero-btn fill" onclick="openAuth('signup')">
+      Start sharing free
+    </button>
+    <button class="hero-btn line" onclick="document.getElementById('gallery-section').scrollIntoView({behavior:'smooth'})">
+      Explore gallery ↓
+    </button>
+  </div><br>
+  <br>
+  <div class="hero-stats" id="hero-stats">
+    <div class="stat">
+      <span class="stat-n">∞</span>
+      <span class="stat-l">Storage</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat">
+      <span class="stat-n">10MB</span>
+      <span class="stat-l">Per image</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat">
+      <span class="stat-n">Free</span>
+      <span class="stat-l">Forever</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE ══════════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- UPLOAD -->
+  <section class="upload-section" id="upload-section">
+    <div class="sec-label">Share your work</div>
+    <h2 class="sec-h">Upload an <em>image</em></h2>
+
+    <div class="upload-box">
+
+      <!-- Lock (guests) -->
+      <div class="g-lock" id="g-lock">
+        <div class="g-lock-ring">🔒</div>
+        <h3>Sign in to <em>upload</em></h3>
+        <p>Create a free account to publish your images, manage your collection and share with the world.</p>
+        <div class="g-lock-btns">
+          <button class="g-lock-btn fill" onclick="openAuth('signup')">Create free account</button>
+          <button class="g-lock-btn out"  onclick="openAuth('login')">Sign in</button>
+        </div>
+      </div>
+
+      <!-- Upload form -->
+      <div class="upload-inner" id="upload-form" style="display:none">
+
+        <div class="dz" id="dz" onclick="document.getElementById('fileInput').click()">
+          <div class="dz-circle">📸</div>
+          <div class="dz-h">Drop your <em>image</em> here</div>
+          <div class="dz-sub">or click to browse &nbsp;·&nbsp; JPG PNG GIF WebP &nbsp;·&nbsp; up to 10 MB</div>
+          <input type="file" id="fileInput" accept="image/*"/>
+        </div>
+
+        <div class="prev" id="prev">
+          <img id="prev-img" src="" alt=""/>
+          <div class="prev-info">
+            <div class="prev-fn" id="prev-fn"></div>
+            <div class="prev-fm" id="prev-fm"></div>
+          </div>
+          <button class="btn-chg" onclick="clearFile()">Change</button>
+        </div>
+
+        <div class="fields">
+          <div class="f"><label>Title</label><input type="text" id="f-title" placeholder="Name this image…"/></div>
+          <div class="f"><label>Tags</label><input type="text" id="f-tags" placeholder="portrait, travel, nature"/></div>
+          <div class="f w"><label>Description</label><textarea id="f-desc" placeholder="Tell the story behind this image…"></textarea></div>
+        </div>
+
+        <div class="prog" id="prog"><div class="prog-f" id="prog-f"></div></div>
+        <button class="btn-pub" id="btn-pub" onclick="doUpload()">↑ &nbsp;Publish image</button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gal-section" id="gallery-section">
+    <div class="gal-top">
+      <div>
+        <div class="sec-label">Public gallery</div>
+        <h2 class="sec-h" style="margin-bottom:0">
+          Recent <em>uploads</em>
+          <span class="gal-count" id="cnt" style="font-family:'Jost';font-size:1rem;font-weight:300;color:var(--dim)"></span>
+        </h2>
+      </div>
+      <button class="btn-ref" onclick="loadGallery()">↻ &nbsp;Refresh</button>
+    </div>
+
+    <div class="gal-grid" id="grid">
+      <div class="state">
+        <div class="state-ico">◌</div>
+        <h3>Loading gallery…</h3>
+        <p>Fetching images from Azure.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="foot-brand">Cloud<span>Pic</span>Share</div>
+  <div class="foot-copy">© 2026 CloudPicShare · Powered by Microsoft Azure</div>
+  <div class="foot-tag">Cloud Native</div>
+</footer>
+
+<!-- ══ AUTH MODAL ══════════════════════════════════════════════════ -->
+<div class="modal-bg" id="auth-bg">
+  <div class="modal-box">
+    <div class="modal-top-bar"></div>
+    <button class="close-x" onclick="closeAuth()">✕</button>
+    <div class="modal-inner">
+      <div class="a-tabs">
+        <button class="a-tab on" id="t-in"  onclick="setMode('login')">Sign in</button>
+        <button class="a-tab"    id="t-up"  onclick="setMode('signup')">Create account</button>
+      </div>
+      <div class="a-hed" id="a-hed">Welcome <em>back</em></div>
+      <div class="a-sub" id="a-sub">Sign in to upload and manage your images.</div>
+      <div class="f" id="a-name-f" style="display:none">
+        <label>Full Name</label>
+        <input type="text" id="a-name" placeholder="Your name"/>
+      </div>
+      <div class="f">
+        <label>Email address</label>
+        <input type="email" id="a-email" placeholder="you@example.com"/>
+      </div>
+      <div class="f">
+        <label>Password</label>
+        <input type="password" id="a-pass" placeholder="At least 6 characters"/>
+      </div>
+      <button class="btn-pub" id="a-sub-btn" onclick="doAuth()">Sign in</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EDIT MODAL ══════════════════════════════════════════════════ -->
+<div class="modal-bg" id="edit-bg">
+  <div class="modal-box">
+    <div class="modal-top-bar"></div>
+    <button class="close-x" onclick="closeEdit()">✕</button>
+    <div class="modal-inner">
+      <div class="edit-hed">Edit <em>details</em></div>
+      <input type="hidden" id="e-id"/>
+      <div class="f"><label>Title</label><input type="text" id="e-title"/></div>
+      <div class="f"><label>Description</label><textarea id="e-desc"></textarea></div>
+      <div class="f"><label>Tags</label><input type="text" id="e-tags" placeholder="comma separated"/></div>
+      <div class="edit-btns">
+        <button class="btn-cancel-m" onclick="closeEdit()">Cancel</button>
+        <button class="btn-save-m"   onclick="doUpdate()">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   CONFIG — replace with your Azure App Service URL after deploy
+════════════════════════════════════════════════════════════════ */
+const API = window.__API_URL__ || 'https://cloudpicshare-api2026-h4cnawfhb8b3bjg6.uksouth-01.azurewebsites.net';
+
+/* ── SESSION ──────────────────────────────────────────────────── */
+let me = null, tok = null;
+
+function loadSession() {
+  const t = localStorage.getItem('cps_t');
+  const u = localStorage.getItem('cps_u');
+  if (t && u) { try { tok = t; me = JSON.parse(u); renderNav(); } catch {} }
+}
+
+function renderNav() {
+  const nr = document.getElementById('nav-right');
+  const gl = document.getElementById('g-lock');
+  const uf = document.getElementById('upload-form');
+  const ha = document.getElementById('hero-actions');
+
+  if (me) {
+    const i = me.name[0].toUpperCase();
+    nr.innerHTML = `
+      <div class="u-pill">
+        <div class="u-av">${i}</div>
+        <span class="u-name">${me.name}</span>
+      </div>
+      <button class="btn btn-ghost" onclick="doLogout()">Sign out</button>`;
+    gl.style.display = 'none';
+    uf.style.display = '';
+    ha.innerHTML = `
+      <button class="hero-btn fill" onclick="document.getElementById('upload-section').scrollIntoView({behavior:'smooth'})">Upload an image</button>
+      <button class="hero-btn line" onclick="document.getElementById('gallery-section').scrollIntoView({behavior:'smooth'})">Explore gallery ↓</button>`;
+  } else {
+    nr.innerHTML = `
+      <button class="btn btn-ghost" onclick="openAuth('login')">Sign in</button>
+      <button class="btn btn-amber" onclick="openAuth('signup')">Get started</button>`;
+    gl.style.display = '';
+    uf.style.display = 'none';
+    ha.innerHTML = `
+      <button class="hero-btn fill" onclick="openAuth('signup')">Start sharing free</button>
+      <button class="hero-btn line" onclick="document.getElementById('gallery-section').scrollIntoView({behavior:'smooth'})">Explore gallery ↓</button>`;
+  }
+  loadGallery();
+}
+
+/* ── AUTH MODAL ───────────────────────────────────────────────── */
+let authMode = 'login';
+
+function openAuth(m) {
+  setMode(m);
+  document.getElementById('auth-bg').classList.add('on');
+}
+function closeAuth() {
+  document.getElementById('auth-bg').classList.remove('on');
+  ['a-name','a-email','a-pass'].forEach(x => document.getElementById(x).value = '');
+}
+function setMode(m) {
+  authMode = m;
+  const isUp = m === 'signup';
+  document.getElementById('t-in').classList.toggle('on', !isUp);
+  document.getElementById('t-up').classList.toggle('on',  isUp);
+  document.getElementById('a-name-f').style.display = isUp ? '' : 'none';
+  document.getElementById('a-hed').innerHTML  = isUp ? 'Create <em>account</em>' : 'Welcome <em>back</em>';
+  document.getElementById('a-sub').textContent = isUp
+    ? 'Join CloudPicShare to publish and share your images.'
+    : 'Sign in to upload and manage your images.';
+  document.getElementById('a-sub-btn').textContent = isUp ? 'Create account' : 'Sign in';
+}
+
+async function doAuth() {
+  const email = document.getElementById('a-email').value.trim();
+  const pass  = document.getElementById('a-pass').value;
+  const name  = document.getElementById('a-name').value.trim();
+  const btn   = document.getElementById('a-sub-btn');
+  if (!email || !pass) return toast('Please enter email and password', 'err');
+  if (authMode === 'signup' && !name) return toast('Please enter your name', 'err');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>&nbsp; Working…';
+  try {
+    const ep   = authMode === 'signup' ? '/api/auth/signup' : '/api/auth/login';
+    const body = authMode === 'signup' ? { email, password: pass, name } : { email, password: pass };
+    const res  = await fetch(`${API}${ep}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Authentication failed');
+    tok = data.token; me = data.user;
+    localStorage.setItem('cps_t', tok);
+    localStorage.setItem('cps_u', JSON.stringify(me));
+    closeAuth(); renderNav();
+    toast(authMode === 'signup' ? `Welcome, ${me.name}! 🎉` : `Good to see you, ${me.name}`, 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = authMode === 'signup' ? 'Create account' : 'Sign in';
+  }
+}
+
+function doLogout() {
+  tok = null; me = null;
+  localStorage.removeItem('cps_t');
+  localStorage.removeItem('cps_u');
+  renderNav(); toast('Signed out', 'ok');
+}
+
+/* ── DRAG & DROP ──────────────────────────────────────────────── */
+const dz = document.getElementById('dz');
+const fi = document.getElementById('fileInput');
+
+dz.addEventListener('dragover',  e => { e.preventDefault(); dz.classList.add('over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('over');
+  const f = e.dataTransfer.files[0];
+  if (f && f.type.startsWith('image/')) attachFile(f);
+});
+fi.addEventListener('change', () => { if (fi.files[0]) attachFile(fi.files[0]); });
+
+function attachFile(f) {
+  const r = new FileReader();
+  r.onload = ev => {
+    document.getElementById('prev-img').src = ev.target.result;
+    document.getElementById('prev-fn').textContent = f.name;
+    document.getElementById('prev-fm').textContent = `${(f.size/1024).toFixed(0)} KB · ${f.type.replace('image/','').toUpperCase()}`;
+    document.getElementById('prev').classList.add('show');
+    dz.style.display = 'none';
+  };
+  r.readAsDataURL(f);
+  const dt = new DataTransfer(); dt.items.add(f); fi.files = dt.files;
+}
+function clearFile() {
+  dz.style.display = '';
+  document.getElementById('prev').classList.remove('show');
+  fi.value = '';
+}
+
+/* ── UPLOAD ───────────────────────────────────────────────────── */
+async function doUpload() {
+  const file = fi.files[0];
+  if (!file) return toast('Select an image first', 'err');
+  const btn = document.getElementById('btn-pub');
+  const prg = document.getElementById('prog');
+  const pf  = document.getElementById('prog-f');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>&nbsp; Publishing…';
+  prg.style.display = 'block';
+  let p = 0;
+  const t = setInterval(() => { p = Math.min(p+9,80); pf.style.width = p+'%'; }, 170);
+  const fd = new FormData();
+  fd.append('image',       file);
+  fd.append('title',       document.getElementById('f-title').value || 'Untitled');
+  fd.append('description', document.getElementById('f-desc').value);
+  fd.append('tags',        document.getElementById('f-tags').value);
+  try {
+    const res  = await fetch(`${API}/api/images/upload`, {
+      method: 'POST', headers: { 'Authorization': `Bearer ${tok}` }, body: fd
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Upload failed');
+    clearInterval(t); pf.style.width = '100%';
+    toast(`"${data.title}" published successfully`, 'ok');
+    ['f-title','f-desc','f-tags'].forEach(id => document.getElementById(id).value = '');
+    clearFile();
+    setTimeout(() => { prg.style.display='none'; pf.style.width='0'; }, 700);
+    loadGallery();
+    document.getElementById('gallery-section').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    clearInterval(t); prg.style.display = 'none';
+    toast(e.message, 'err');
+  } finally {
+    btn.disabled = false; btn.innerHTML = '↑ &nbsp;Publish image';
+  }
+}
+
+/* ── GALLERY ──────────────────────────────────────────────────── */
+async function loadGallery() {
+  const g = document.getElementById('grid');
+  g.innerHTML = '<div class="state"><div class="state-ico">◌</div><h3>Loading…</h3><p>Fetching from Azure.</p></div>';
+  try {
+    const res  = await fetch(`${API}/api/images`);
+    const imgs = await res.json();
+    document.getElementById('cnt').textContent = imgs.length
+      ? `— ${imgs.length} image${imgs.length!==1?'s':''}` : '';
+    if (!imgs.length) {
+      g.innerHTML = '<div class="state"><div class="state-ico">✦</div><h3>Nothing here yet</h3><p>Be the first to share a photo with the world.</p></div>';
+      return;
+    }
+    g.innerHTML = imgs.map((img,i) => buildCard(img,i)).join('');
+  } catch (e) {
+    g.innerHTML = `<div class="state"><div class="state-ico">⚠</div><h3>Connection error</h3><p style="font-size:.78rem;opacity:.5">${e.message}</p></div>`;
+  }
+}
+
+function buildCard(img, i) {
+  const date    = new Date(img.uploadDate).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const tags    = (img.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+  const kb      = img.fileSize ? `${(img.fileSize/1024).toFixed(0)} KB` : '';
+  const esc     = s => (s||'').replace(/'/g,"\\'");
+  const isOwner = me && img.ownerId === me.id;
+  const ini     = (img.ownerName||'?')[0].toUpperCase();
+  return `
+  <article class="photo-card" id="c-${img.id}" style="animation-delay:${i*.06}s">
+    <div class="card-img">
+      <img src="${img.blobUrl}" alt="${img.title}" loading="lazy" onerror="this.style.opacity='.1'"/>
+      <div class="card-img-overlay">
+        <a class="view-btn" href="${img.blobUrl}" target="_blank" rel="noopener">View full ↗</a>
+        ${kb ? `<span class="card-img-sz">${kb}</span>` : ''}
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${img.title}</div>
+      <div class="card-desc">${img.description||'<em style="opacity:.3">No description added</em>'}</div>
+      ${tags ? `<div class="card-tags">${tags}</div>` : ''}
+      ${img.ownerName ? `
+      <div class="card-by">
+        <div class="by-av">${ini}</div>
+        <span class="by-name">${img.ownerName}</span>
+        <span class="by-dot">●</span>
+        <span class="by-date">${date}</span>
+      </div>` : `<div class="card-by"><span class="by-date">${date}</span></div>`}
+      ${isOwner ? `
+      <div class="card-acts">
+        <button class="card-act edit" onclick="openEdit('${img.id}')">Edit</button>
+        <button class="card-act del"  onclick="doDelete('${img.id}','${esc(img.title)}')">Delete</button>
+      </div>` : ''}
+    </div>
+  </article>`;
+}
+
+/* ── EDIT ─────────────────────────────────────────────────────── */
+async function openEdit(id) {
+  try {
+    const res = await fetch(`${API}/api/images/${id}`);
+    const img = await res.json();
+    if (!res.ok) throw new Error(img.error);
+    document.getElementById('e-id').value    = img.id;
+    document.getElementById('e-title').value = img.title;
+    document.getElementById('e-desc').value  = img.description||'';
+    document.getElementById('e-tags').value  = (img.tags||[]).join(', ');
+    document.getElementById('edit-bg').classList.add('on');
+  } catch (e) { toast('Could not load: '+e.message,'err'); }
+}
+function closeEdit() { document.getElementById('edit-bg').classList.remove('on'); }
+
+async function doUpdate() {
+  const id = document.getElementById('e-id').value;
+  try {
+    const res = await fetch(`${API}/api/images/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type':'application/json', 'Authorization':`Bearer ${tok}` },
+      body: JSON.stringify({
+        title:       document.getElementById('e-title').value,
+        description: document.getElementById('e-desc').value,
+        tags:        document.getElementById('e-tags').value
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    closeEdit(); toast('Image updated successfully', 'ok'); loadGallery();
+  } catch (e) { toast('Update failed: '+e.message,'err'); }
+}
+
+/* ── DELETE ───────────────────────────────────────────────────── */
+async function doDelete(id, title) {
+  if (!confirm(`Remove "${title}" from the gallery?\n\nThis is permanent and cannot be undone.`)) return;
+  try {
+    const res = await fetch(`${API}/api/images/${id}`,{
+      method:'DELETE', headers:{'Authorization':`Bearer ${tok}`}
+    });
+    if (res.status!==204 && !res.ok) throw new Error('Server error');
+    document.getElementById(`c-${id}`)?.remove();
+    const left = document.querySelectorAll('.photo-card').length;
+    document.getElementById('cnt').textContent = left ? `— ${left} image${left!==1?'s':''}` : '';
+    if (!left) document.getElementById('grid').innerHTML =
+      '<div class="state"><div class="state-ico">✦</div><h3>Nothing here yet</h3><p>Be the first to share a photo.</p></div>';
+    toast(`"${title}" removed`, 'ok');
+  } catch (e) { toast('Delete failed: '+e.message,'err'); }
+}
+
+/* ── TOAST ────────────────────────────────────────────────────── */
+function toast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = `on ${type}`;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>{ el.className=''; }, 3500);
+}
+
+/* ── CLOSE ON BG ──────────────────────────────────────────────── */
+document.getElementById('auth-bg').addEventListener('click', e => { if(e.target.id==='auth-bg') closeAuth(); });
+document.getElementById('edit-bg').addEventListener('click', e => { if(e.target.id==='edit-bg') closeEdit(); });
+
+/* ── INIT ─────────────────────────────────────────────────────── */
+loadSession();
+if (!me) loadGallery();
+</script>
+</body>
+</html>
